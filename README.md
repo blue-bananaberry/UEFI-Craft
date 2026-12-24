@@ -14,7 +14,11 @@ A bare-metal 3D Minecraft-inspired voxel sandbox game written from scratch for *
 
 ## Screenshots
 
-|![World Generation](screen1.jpg)|![Building](screen2.jpg)|
+![World Generation](screen2.jpg)   
+*World generation screenshot*
+
+![Building](screen1.jpg)
+*Building screenshot*
 
 ## Controls
 
