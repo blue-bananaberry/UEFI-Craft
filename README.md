@@ -1,6 +1,6 @@
 # UEFI-Craft (3D Voxel Sandbox for UEFI)
 
-A bare-metal 3D Minecraft-inspired voxel sandbox game written from scratch for **UEFI** (Unified Extensible Firmware Interface) — running directly on hardware without an operating system, GPU drivers, or external graphics APIs.
+A 16KB bare-metal 3D Minecraft-inspired voxel sandbox game written from scratch for **UEFI** (Unified Extensible Firmware Interface) — running directly on hardware without an operating system, GPU drivers, or external graphics APIs.
 
 ![Gameplay](Gameplay.webp)
 
