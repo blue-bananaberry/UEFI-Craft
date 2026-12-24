@@ -2,7 +2,7 @@
 
 A bare-metal 3D Minecraft-inspired voxel sandbox game written from scratch for **UEFI** (Unified Extensible Firmware Interface) — running directly on hardware without an operating system, GPU drivers, or external graphics APIs.
 
-![Gameplay](Gameplay.mp4)
+[Gameplay](Gameplay.mp4)
 
 ## Features
 
