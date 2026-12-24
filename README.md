@@ -7,7 +7,7 @@ A bare-metal 3D Minecraft-inspired voxel sandbox game written from scratch for *
 ## Features
 
 * **Pure Software 3D Rendering:** Perspective-correct textured voxel engine running entirely on the CPU via UEFI Graphics Output Protocol (`GOP`).
-* **High Performance (~130 FPS):** Internal rendering at **320×180** with integer upscaling, hidden face culling, and optimized framebuffer memory writes.
+* **High Performance (Tested: stable 60fps on 2350M):** Internal rendering at **320×180** with integer upscaling, hidden face culling, and optimized framebuffer memory writes.
 * **Procedural World Generation:** Generates a `64×64×24` voxel world with terrain elevation, trees, sand beaches, water pools, and underground stone layers. Press `R` anytime to regenerate a new world.
 * **Interactive Sandbox Gameplay:** Full 3D movement, jumping, collision detection, raycast block targeting, and building/breaking mechanics with **9 different block types**.
 * **Native Mouse & Keyboard Input:** Smooth camera look and block interaction using standard UEFI input protocols (`SimpleTextInput` / `SimplePointer`).
