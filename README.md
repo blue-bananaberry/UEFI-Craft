@@ -2,7 +2,7 @@
 
 A bare-metal 3D Minecraft-inspired voxel sandbox game written from scratch for **UEFI** (Unified Extensible Firmware Interface) — running directly on hardware without an operating system, GPU drivers, or external graphics APIs.
 
-<!-- Перетащите сюда ваше видео (.mp4) прямо в веб-редакторе GitHub -->
+![Gameplay](Gameplay.mp4)
 
 ## Features
 
@@ -14,9 +14,7 @@ A bare-metal 3D Minecraft-inspired voxel sandbox game written from scratch for *
 
 ## Screenshots
 
-| World Generation | Building |
-| :---: | :---: |
-| <!-- Перетащите сюда 1-й скриншот --> | <!-- Перетащите сюда 2-й скриншот --> |
+|![World Generation](screen1.jpg)|![Building](screen2.jpg)|
 
 ## Controls
 
@@ -56,3 +54,19 @@ GDK_BACKEND=x11 qemu-system-x86_64 \
 * **Internal Resolution:** 320×180 (scaled to native GOP display mode)
 * **World Size:** 64 × 64 × 24 voxels (98,304 blocks)
 * **Frame Rate:** Locked/targeted at 60 FPS logic tick (capable of 130+ FPS uncapped on modern x86 CPUs)
+
+
+## Building
+
+###Prerequisites
+* **Clang** and **LLD** (`clang`,`lld`)
+* UEFI headers (`gnu-efi` package for `/usr/include/efi`)
+   On Debian/Ubuntu/Linux Mint, you can install everything with:
+  ```bash
+  sudo apt install clang lld gnu-efi
+  ```
+  ### Compile
+  Run the following command to build `BOOTX64.EFI`:
+  ```bash
+clang -target x86_64-unknown-windows -ffreestanding -nostdlib -fshort-wchar -mno-red-zone -I. -I/usr/include/efi -I/usr/include/efi/x86_64 -O2 -fuse-ld=lld -Wl,-subsystem:efi_application -Wl,-entry:efi_main main.c -o BOOTX64.EFI
+```
