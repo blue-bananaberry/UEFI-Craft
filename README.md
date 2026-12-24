@@ -68,5 +68,5 @@ GDK_BACKEND=x11 qemu-system-x86_64 \
   ### Compile
   Run the following command to build `BOOTX64.EFI`:
   ```bash
-clang -target x86_64-unknown-windows -ffreestanding -nostdlib -fshort-wchar -mno-red-zone -I. -I/usr/include/efi -I/usr/include/efi/x86_64 -O2 -fuse-ld=lld -Wl,-subsystem:efi_application -Wl,-entry:efi_main main.c -o BOOTX64.EFI
-```
+  clang -target x86_64-unknown-windows -ffreestanding -nostdlib -fshort-wchar -mno-red-zone   -I. -I/usr/include/efi -I/usr/include/efi/x86_64 -O2 -fuse-ld=lld -Wl,-                     subsystem:efi_application -Wl,-entry:efi_main main.c -o BOOTX64.EFI
+  ```
