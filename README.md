@@ -62,7 +62,7 @@ GDK_BACKEND=x11 qemu-system-x86_64 \
 
 ## Building
 
-###Prerequisites
+### Prerequisites
 * **Clang** and **LLD** (`clang`,`lld`)
 * UEFI headers (`gnu-efi` package for `/usr/include/efi`)
    On Debian/Ubuntu/Linux Mint, you can install everything with:
