@@ -72,8 +72,8 @@ void init_world() {
             float n = smooth_noise(x * 0.08f, z * 0.08f) * 10.0f
                     + smooth_noise(x * 0.25f, z * 0.25f) * 3.0f;
             int h = 3 + (int)n;
-            if (h >= WORLD_H - 6) h = WORLD_H - 7; // оставляем место для кроны
-
+            if (h >= WORLD_H - 6) h = WORLD_H - 7;
+            
             for (int y = 0; y < WORLD_H; y++) {
                 if (y == 0) world[x][y][z] = STONE;
                 else if (y < h - 2) world[x][y][z] = STONE;
@@ -87,7 +87,6 @@ void init_world() {
                 if (hash2d(x * 3, z * 3) > 0.965f) {
                     int trunk_h = 3 + ((int)(hash2d(x, z) * 3));
                     
-                    // Безопасная генерация ствола
                     for (int ty = 1; ty <= trunk_h; ty++) {
                         int wy = h + ty;
                         if (wy >= 0 && wy < WORLD_H) {
@@ -95,7 +94,6 @@ void init_world() {
                         }
                     }
 
-                    // Безопасная генерация листвы
                     for (int lx = -2; lx <= 2; lx++) {
                         for (int lz = -2; lz <= 2; lz++) {
                             for (int ly = trunk_h - 1; ly <= trunk_h + 1; ly++) {
@@ -113,12 +111,11 @@ void init_world() {
             }
         }
     }
-
-    // Безопасный спавн игрока над поверхностью в точке (32, 32)
+    
     px = 32.5f;
     pz = 32.5f;
     vy = 0.0f;
-    py = (float)(WORLD_H - 2); // значение по умолчанию на крайний случай
+    py = (float)(WORLD_H - 2);
     for (int y = WORLD_H - 3; y >= 0; y--) {
         if (world[32][y][32] != AIR && world[32][y][32] != WATER) {
             py = (float)(y + 1) + 0.05f;
