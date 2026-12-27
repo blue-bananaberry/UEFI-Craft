@@ -11,15 +11,15 @@ enum { AIR = 0, GRASS, DIRT, STONE, BRICK, WOOD, PLANKS, SAND, WATER, LEAVES };
 
 uint32_t block_colors[] = {
     0x00000000, // AIR
-    0x00388E3C, // 1: GRASS
-    0x00795548, // 2: DIRT
-    0x00757575, // 3: STONE
-    0x00B71C1C, // 4: BRICK
-    0x004E342E, // 5: WOOD
-    0x00D7CCC8, // 6: PLANKS
-    0x00E6CE7A, // 7: SAND
-    0x001E88E5, // 8: WATER
-    0x002E7D32  // 9: LEAVES
+    0x00388E3C, // 1: GRASS стекло
+    0x00795548, // 2: DIRT земля
+    0x00757575, // 3: STONE камен
+    0x00B71C1C, // 4: BRICK кирпичи
+    0x004E342E, // 5: WOOD 6ревно
+    0x00D7CCC8, // 6: PLANKS доски (почему-то белые)
+    0x00E6CE7A, // 7: SAND песок
+    0x001E88E5, // 8: WATER вода без физики
+    0x002E7D32  // 9: LEAVES листва
 };
 
 uint8_t world[WORLD_SIZE][WORLD_H][WORLD_SIZE];
@@ -271,7 +271,6 @@ int main(int argc, char **argv) {
     uint32_t off_x = (mon_w > SCREEN_W * SKALE) ? (mon_w - SCREEN_W * SKALE) / 2 : 0;
     uint32_t off_y = (mon_h > SCREEN_H * SKALE) ? (mon_h - SCREEN_H * SKALE) / 2 : 0;
 
-    // Очистка всего экрана черным цветом, чтобы убрать логотип UEFI с черных полос
     for (uint32_t y = 0; y < mon_h; y++) {
         for (uint32_t x = 0; x < mon_w; x++) {
             fb[y * pitch_px + x] = 0x00000000;
@@ -335,7 +334,6 @@ int main(int argc, char **argv) {
                         } else if (rmb_click) {
                             int bx = hx + nx, by = hy + ny, bz = hz + nz;
                             if (bx >= 0 && bx < WORLD_SIZE && by >= 0 && by < WORLD_H && bz >= 0 && bz < WORLD_SIZE) {
-                                // Не даем поставить блок внутрь ног или головы игрока
                                 int p_bx = (int)px, p_bz = (int)pz;
                                 int p_by1 = (int)(py + 0.1f), p_by2 = (int)(py + 1.5f);
                                 if (!(bx == p_bx && bz == p_bz && (by == p_by1 || by == p_by2))) {
