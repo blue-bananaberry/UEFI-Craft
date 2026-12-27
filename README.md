@@ -67,10 +67,11 @@ GDK_BACKEND=x11 qemu-system-x86_64 \
 * UEFI headers (`gnu-efi` package for `/usr/include/efi`)
    On Debian/Ubuntu/Linux Mint, you can install everything with:
   ```bash
-  sudo apt install clang lld gnu-efi
+  sudo apt install clang lld
   ```
   ### Compile
   Run the following command to build `BOOTX64.EFI`:
   ```bash
-  clang -target x86_64-unknown-windows -ffreestanding -nostdlib -fshort-wchar -mno-red-zone   -I. -I/usr/include/efi -I/usr/include/efi/x86_64 -O2 -fuse-ld=lld -Wl,-subsystem:efi_application -Wl,-entry:efi_main Minecraft.c -o BOOTX64.EFI
+  clang -target x86_64-unknown-windows -ffreestanding -nostdlib -fshort-wchar -mno-red-zone -I. -O2 -fuse-ld=lld -Wl,-subsystem:efi_application -Wl,-entry:efi_main Minecraft.c -o BOOTX64.EFI
+  
   ```
