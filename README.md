@@ -64,7 +64,7 @@ GDK_BACKEND=x11 qemu-system-x86_64 \
 
 ### Prerequisites
 * **Clang** and **LLD** (`clang`,`lld`)
-* UEFI headers
+  
    On Debian/Ubuntu/Linux Mint, you can install everything with:
   ```bash
   sudo apt install clang lld
