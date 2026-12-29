@@ -42,7 +42,11 @@ GDK_BACKEND=x11 qemu-system-x86_64 \
   -m 512M
 ```
 
-*Note:* `GDK_BACKEND=x11` helps QEMU grab the mouse properly on Wayland. If the mouse doesn't move at all (common in default Debian/Ubuntu OVMF builds), load `UsbMouseDxe.efi` and run `connect -r` in the UEFI shell first.
+*Note:* `GDK_BACKEND=x11` helps QEMU grab the mouse properly on Wayland. If the mouse doesn't move at all (common in default Debian/Ubuntu OVMF builds), grab `drivers/UsbMouseDxe.efi` from this repository, place it in `./esp/`, and load it in the UEFI Shell before starting the game:
+```bash
+load UsbMouseDxe.efi
+connect -r
+``` 
 
 ## Building from source
 You only need `clang` and `lld`:
