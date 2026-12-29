@@ -34,10 +34,12 @@ A tiny 16KB voxel sandbox that runs straight from your motherboard firmware befo
 Put `BOOTX64.EFI` into `./esp/EFI/BOOT/` and run QEMU with OVMF firmware:
 
 ```bash
-GDK_BACKEND=x11 qemu-system-x86_64 -m 512M \
-  -bios /usr/share/ovmf/OVMF.fd \
-  -hda fat:rw:./esp \
-  -device qemu-xhci -device usb-mouse
+GDK_BACKEND=x11 qemu-system-x86_64 \
+  -drive if=pflash,format=raw,readonly=on,file=/usr/share/ovmf/OVMF.fd \
+  -drive format=raw,file=fat:rw:./esp \
+  -device qemu-xhci \
+  -device usb-mouse \
+  -m 512M
 ```
 
 *Note:* `GDK_BACKEND=x11` helps QEMU grab the mouse properly on Wayland. If the mouse doesn't move at all (common in default Debian/Ubuntu OVMF builds), load `UsbMouseDxe.efi` and run `connect -r` in the UEFI shell first.
