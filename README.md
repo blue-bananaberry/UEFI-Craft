@@ -11,12 +11,12 @@ A tiny 16KB voxel sandbox that runs straight from your motherboard firmware befo
 * **Basic sandbox:** Walk, jump, look around, and place or break 9 types of blocks.
 
 ## Controls
-* `WASD` — move
-* `Space` — jump
-* `Mouse` — look around
-* `LMB / RMB` — break / place block
-* `1-9` — pick block
-* `R` — new map
+* `WASD` - move
+* `Space` - jump
+* `Mouse` - look around
+* `LMB / RMB` - break / place block
+* `1-9` - pick block
+* `R` - new map
 
 ![Generation](screen2.jpg)
 
